@@ -1,7 +1,6 @@
-# BraTS-Path 2026 — 5-way gated (w05050, m4ppgf1 + m5conch) submission container
+# BraTS-Path 2026 submission container
 
-Docker container for the BraTS-Path 2026 submission, packaging the **gated 5-way blend**
-`0.5·m4 + 0.5·m5`. It follows the challenge's fixed container interface:
+Docker container for the BraTS-Path 2026 submission. It follows the challenge's fixed container interface:
 
 - Input WebDataset `.tar` shards mounted read-only at `/input`.
 - Predictions written to `/output/predictions.csv` (columns `SubjectID,Prediction`; `SubjectID` = the
