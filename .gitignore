@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Build / runtime artifacts (kept out of git; still available to the Docker build context)
+docker_archives/
+sif/
+output/
+outputs/
+*.tar
+*.sif
+
+# Local venvs
+.venv/
+venv/
+
+# Foundation-model weights (~5 GB) — kept in the working tree for the Docker build,
+# but NOT git-tracked (GitHub's 100 MB/file limit). Re-copy from the HF cache if cloning
+# fresh:  cp ~/.cache/huggingface/hub/models--paige-ai--Virchow2/snapshots/*/model.safetensors
+#            src/foundation_model_weights/model.safetensors   (Virchow2)
+#         cp ~/.cache/huggingface/hub/models--MahmoodLab--UNI2-h/snapshots/*/pytorch_model.bin
+#            src/foundation_model_weights/pytorch_model.bin    (UNI2-h)
+src/foundation_model_weights/*.safetensors
+src/foundation_model_weights/*.bin
+src/foundation_model_weights/*.pth
+# CONCH base weights live one level deeper (foundation_model_weights/conch/); re-copy from HF cache if
+# cloning fresh:  cp ~/.cache/huggingface/hub/models--MahmoodLab--conch/snapshots/*/pytorch_model.bin
+#                    src/foundation_model_weights/conch/pytorch_model.bin
+src/foundation_model_weights/**/*.bin
+src/foundation_model_weights/**/*.safetensors
+
+# Apptainer build cache (regenerable; never commit)
+.apptainer/

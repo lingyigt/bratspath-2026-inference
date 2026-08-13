@@ -1,0 +1,78 @@
+{
+  "blend": "5way_gated_w05050_m4ppgf1_m5conch",
+  "num_classes": 10,
+  "gate_params": "gate_params_5way.npz",
+  "concept_bank": "conch_concept_text_v3.npz",
+  "conch_weights": "foundation_model_weights/conch/pytorch_model.bin",
+  "conch_dim": 530,
+  "encoder_order": [
+    "V2",
+    "U1",
+    "U2"
+  ],
+  "encoders": {
+    "V2": {
+      "arch": "virchow2",
+      "dim": 2560,
+      "adapters": [
+        "encoders/V2/fold0.pt",
+        "encoders/V2/fold1.pt",
+        "encoders/V2/fold2.pt",
+        "encoders/V2/fold3.pt",
+        "encoders/V2/fold4.pt"
+      ]
+    },
+    "U1": {
+      "arch": "uni2",
+      "dim": 3072,
+      "adapters": [
+        "encoders/U1/fold0.pt",
+        "encoders/U1/fold1.pt",
+        "encoders/U1/fold2.pt",
+        "encoders/U1/fold3.pt",
+        "encoders/U1/fold4.pt"
+      ]
+    },
+    "U2": {
+      "arch": "uni2",
+      "dim": 3072,
+      "adapters": [
+        "encoders/U2/fold0.pt",
+        "encoders/U2/fold1.pt",
+        "encoders/U2/fold2.pt",
+        "encoders/U2/fold3.pt",
+        "encoders/U2/fold4.pt"
+      ]
+    }
+  },
+  "members": [
+    {
+      "name": "m4",
+      "weight": 0.5,
+      "lora_r": 8,
+      "use_conch": false,
+      "gate": "m4",
+      "combiners": [
+        "combiners/m4/fold0.pt",
+        "combiners/m4/fold1.pt",
+        "combiners/m4/fold2.pt",
+        "combiners/m4/fold3.pt",
+        "combiners/m4/fold4.pt"
+      ]
+    },
+    {
+      "name": "m5",
+      "weight": 0.5,
+      "lora_r": 4,
+      "use_conch": true,
+      "gate": "m5",
+      "combiners": [
+        "combiners/m5/fold0.pt",
+        "combiners/m5/fold1.pt",
+        "combiners/m5/fold2.pt",
+        "combiners/m5/fold3.pt",
+        "combiners/m5/fold4.pt"
+      ]
+    }
+  ]
+}
